@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taller de Boxeo | Universidad Amerike</title>
+    <style>
+        :root {
+            --primary: #e53935;
+            --primary-hover: #c62828;
+            --dark-bg: #121318;
+            --card-bg: #1c1e24;
+            --card-border: #2d303a;
+            --text-light: #ffffff;
+            --text-muted: #9ea3b0;
+            --font-main: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-main);
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Navbar estilo Amerike */
+        nav {
+            background-color: rgba(18, 19, 24, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--card-border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: var(--text-light);
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-light);
+        }
+
+        /* Hero Section estilo Amerike */
+        header.hero {
+            background: linear-gradient(135deg, rgba(18, 19, 24, 0.85) 0%, rgba(28, 30, 36, 0.9) 100%),
+                        url('http://googleusercontent.com/image_collection/image_retrieval/7368665396545379208_0') center/cover no-repeat;
+            padding: 6rem 1.5rem;
+            text-align: center;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .hero-tag {
+            background-color: rgba(229, 57, 53, 0.2);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .hero p.tagline {
+            color: var(--text-muted);
+            font-size: 1.25rem;
+            max-width: 750px;
+            margin: 0 auto 2.5rem;
+            font-weight: 400;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.9rem 2rem;
+            font-weight: 700;
+            border-radius: 6px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text-light);
+            border: 1px solid var(--card-border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--text-light);
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Banner Learning by Doing */
+        .banner-model {
+            background: linear-gradient(90deg, #1c1e24 0%, #252830 100%);
+            border-left: 5px solid var(--primary);
+            padding: 2rem;
+            margin: 3rem 0;
+            border-radius: 8px;
+        }
+
+        .banner-model h3 {
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            color: var(--primary);
+            letter-spacing: 1.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .banner-model h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Layout Container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        /* Grid Cards */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .card-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 1.8rem;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+        }
+
+        .card-badge {
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.8rem;
+            display: block;
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Seccion Instructor */
+        .instructor-card {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin: 3rem 0;
+        }
+
+        .instructor-info h3 {
+            font-size: 2rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .instructor-role {
+            color: var(--primary);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .instructor-bio {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .instructor-highlights {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-box {
+            background-color: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--card-border);
+            padding: 0.8rem 1.2rem;
+            border-radius: 6px;
+        }
+
+        .stat-box .number {
+            color: var(--text-light);
+            font-weight: 800;
+            font-size: 1.1rem;
+        }
+
+        .stat-box .label {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        /* Seccion Campus */
+        .campus-section {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .campus-box {
+            border: 1px solid var(--primary);
+            padding: 1.8rem;
+            border-radius: 8px;
+            background-color: rgba(229, 57, 53, 0.05);
+            max-width: 600px;
+            margin: 1.5rem auto 0;
+            text-align: center;
+        }
+
+        .campus-box h4 {
+            color: var(--primary);
+            font-size: 1.3rem;
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+        }
+
+        .campus-box p {
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        /* Formulario / Registro */
+        .form-section {
+            text-align: center;
+            max-width: 600px;
+            margin: 4rem auto 2rem;
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 2.5rem;
+            border-radius: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background-color: rgba(0,0,0,0.4);
+            border: 1px solid var(--card-border);
+            border-radius: 6px;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* Footer estilo Amerike */
+        footer {
+            background-color: #0b0c0e;
+            border-top: 1px solid var(--card-border);
+            padding: 3rem 1.5rem 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .footer-brand {
+            font-weight: 900;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .footer-bottom {
+            max-width: 1100px;
+            margin: 1.5rem auto 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navegación -->
+    <nav>
+        <div class="logo">UNIVERSIDAD <span>AMERIKE</span></div>
+        <ul class="nav-links">
+            <li><a href="#modelo">Modelo Educativo</a></li>
+            <li><a href="#instructor">Instructor</a></li>
+            <li><a href="#programa">Programa</a></li>
+            <li><a href="#ubicacion">Ubicación</a></li>
+            <li><a href="#registro">Inscripción</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Header -->
+    <header class="hero">
+        <span class="hero-tag">Taller Deportivo Extracurricular</span>
+        <h1>Taller de Boxeo</h1>
+        <p class="tagline">Técnica de combate, acondicionamiento de alta exigencia y disciplina. Un programa estructurado con la metodología del deporte de alto rendimiento.</p>
+        <div class="cta-group">
+            <a href="#registro" class="btn btn-primary">Registrarme al Taller</a>
+            <a href="#programa" class="btn btn-outline">Ver Plan de Entrenamiento</a>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Modelo Amerike -->
+        <section id="modelo" class="banner-model">
+            <h3>Learning by Doing</h3>
+            <h2>Aprende directamente de la práctica profesional</h2>
+            <p style="color: var(--text-muted);">
+                Siguiendo la filosofía de Universidad Amerike, donde la teoría y la práctica se integran desde el primer día, este taller te brinda técnica real, prevención de lesiones, preparación física adaptada y biomecánica aplicada al boxeo.
+            </p>
+        </section>
+
+        <!-- Instructor -->
+        <section id="instructor">
+            <div class="instructor-card">
+                <div class="instructor-info">
+                    <span class="instructor-role">Exboxeador Profesional & Instructor Deportivo</span>
+                    <h3>Brandon "Turbo" Pérez</h3>
+                    <p class="instructor-bio">
+                        Con amplia experiencia en el cuadrilátero y en la preparación física de atletas, Brandon imparte un sistema de entrenamiento enfocado en la técnica pulida, estrategia en el encordado, resistencia cardiovascular y fortaleza mental.
+                    </p>
+                    <div class="instructor-highlights">
+                        <div class="stat-box">
+                            <div class="number">Profesional</div>
+                            <div class="label">Experiencia en Ring</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="number">Todos los niveles</div>
+                            <div class="label">Principiante a Avanzado</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="number">Integral</div>
+                            <div class="label">Físico y Táctico</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Programa del Taller con Imágenes -->
+        <section id="programa">
+            <div class="section-title">
+                <h2>Plan de Entrenamiento</h2>
+                <p>Estructura modular diseñada para el desarrollo integral del alumno</p>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <img src="http://googleusercontent.com/image_collection/image_retrieval/7368665396545379208_1" alt="Entrenamiento de boxeo" class="card-img">
+                    <div class="card-body">
+                        <span class="card-badge">Módulo 1</span>
+                        <h3>Fundamentos y Biomecánica</h3>
+                        <p>Dominio de la guardia, desplazamientos en el ring, biomecánica del golpeo (jab, recto, ganchos y uppercuts) y correcta ejecución técnica para evitar lesiones.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="http://googleusercontent.com/image_collection/image_retrieval/7368665396545379208_2" alt="Técnica de combate y sparring" class="card-img">
+                    <div class="card-body">
+                        <span class="card-badge">Módulo 2</span>
+                        <h3>Defensa y Táctica</h3>
+                        <p>Esquivas, cabeceos, bloqueos, manejo de la distancia, tempo y contraataque. Desarrollo del sentido de la distancia y lectura del oponente.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="http://googleusercontent.com/image_collection/image_retrieval/7368665396545379208_0" alt="Acondicionamiento físico de boxeo" class="card-img">
+                    <div class="card-body">
+                        <span class="card-badge">Módulo 3</span>
+                        <h3>Acondicionamiento Físico</h3>
+                        <p>Preparación física intensiva de nivel deportivo: resistencia aeróbica y anaeróbica, potencia explosiva, agilidad de piernas y fortalecimiento de core.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ubicación Única: Campus Estado de México -->
+        <section id="ubicacion" class="campus-section">
+            <div style="text-align: center;">
+                <h3 style="font-size: 1.8rem; text-transform: uppercase;">Ubicación del Taller</h3>
+                <p style="color: var(--text-muted);">Impartido exclusivamente en las instalaciones del Campus Estado de México</p>
+            </div>
+            <div class="campus-box">
+                <h4>Campus Estado de México (Satélite)</h4>
+                <p><strong>Dirección:</strong> Blvd. Manuel Ávila Camacho N° 1839, Cd. Satélite, C.P. 53100, Naucalpan de Juárez, Estado de México.</p>
+            </div>
+        </section>
+
+        <!-- Registro e Informes -->
+        <section id="registro" class="form-section">
+            <h2 style="text-align: center; text-transform: uppercase; margin-bottom: 0.5rem;">Registro al Taller</h2>
+            <p style="color: var(--text-muted); margin-bottom: 2rem;">Aparta tu lugar completando tus datos básicos</p>
+            
+            <form id="registroForm">
+                <div class="form-group">
+                    <label for="nombre">Nombre Completo</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Tu nombre y apellidos" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Correo Institucional / Personal</label>
+                    <input type="email" id="email" name="email" placeholder="ejemplo@amerike.edu.mx" required>
+                </div>
+                <div class="form-group">
+                    <label for="telefono">Teléfono / WhatsApp</label>
+                    <input type="tel" id="telefono" name="telefono" placeholder="10 dígitos" required>
+                </div>
+                <button type="submit" id="submitBtn" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Confirmar Pre-Registro</button>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Footer Amerike Style -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">UNIVERSIDAD AMERIKE</div>
+            <div style="color: var(--text-muted); font-size: 0.9rem;">
+                Taller Deportivo de Boxeo — Impartido por Brandon "Turbo" Pérez
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Universidad Amerike Campus Estado de México | Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwrDQ-YKvO3ro2fy2No5HD5D2h-prynUxMZB1ocJZpSoQylSF5WZOXrpPgH1-Cm6YA7TQ/exec';
+
+        document.getElementById('registroForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const btn = document.getElementById('submitBtn');
+            btn.innerText = 'Enviando...';
+            btn.disabled = true;
+
+            const payload = {
+                nombre: document.getElementById('nombre').value,
+                email: document.getElementById('email').value,
+                telefono: document.getElementById('telefono').value
+            };
+
+            fetch(SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            })
+            .then(() => {
+                alert('¡Gracias por registrarte! Tus datos han sido guardados correctamente.');
+                document.getElementById('registroForm').reset();
+                btn.innerText = 'Confirmar Pre-Registro';
+                btn.disabled = false;
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Ocurrió un problema al enviar tu registro. Inténtalo de nuevo.');
+                btn.innerText = 'Confirmar Pre-Registro';
+                btn.disabled = false;
+            });
+        });
+    </script>
+
+</body>
+</html>
